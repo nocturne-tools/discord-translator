@@ -8,7 +8,7 @@ A free Chrome extension that translates Discord messages right in the chat. Hove
 
 It runs in Chrome, Edge, Brave and Opera. You don't need an account and API keys are optional.
 
-[Website](https://nocturne.tools/extensions/translator) · [Report a problem](../../issues)
+[Website](https://nocturne.tools/extensions/translator?utm_medium=readme&utm_campaign=discord-translator) · [Report a problem](../../issues)
 
 <p align="center">
   <img src="docs/screenshots/1.webp" alt="Discord messages in Korean, Spanish, German and Japanese with English translations under each one" width="80%">
@@ -88,7 +88,7 @@ MIT, see [LICENSE](LICENSE). The bundled libraries keep their own licenses: Tess
 
 ## More from Nocturne
 
-- [Discord Chat Exporter](https://nocturne.tools/extensions/chat-exporter) saves chats as HTML, PDF, Excel and more.
-- [Discord Message Deleter](https://nocturne.tools/extensions/message-deleter) deletes your own messages and reactions.
+- [Discord Chat Exporter](https://nocturne.tools/extensions/chat-exporter?utm_medium=readme&utm_campaign=discord-translator) saves chats as HTML, PDF, Excel and more.
+- [Discord Message Deleter](https://nocturne.tools/extensions/message-deleter?utm_medium=readme&utm_campaign=discord-translator) deletes your own messages and reactions.
 
-Made by the team behind [Nocturne](https://nocturne.tools). Not affiliated with or endorsed by Discord Inc.
+Made by the team behind [Nocturne](https://nocturne.tools/?utm_medium=readme&utm_campaign=discord-translator). Not affiliated with or endorsed by Discord Inc.
