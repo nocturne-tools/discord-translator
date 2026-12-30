@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nocturne Discord Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="p">
+    <header class="p-head">
+      <img src="../icons/icon-48.png" alt="" width="34" height="34">
+      <div class="p-head__t">
+        <b>Nocturne Discord Translator</b>
+        <small><span id="status">On for Discord</span> · <b id="count" class="num">0</b> translated</small>
+      </div>
+      <input class="sw" id="enabled" type="checkbox" aria-label="Turn the translator on or off">
+    </header>
+
+    <div class="tabs-wrap">
+      <div class="seg tabs" role="tablist" aria-label="Settings" data-key="tab">
+        <button type="button" role="tab" data-v="text">Text</button>
+        <button type="button" role="tab" data-v="media">Images &amp; voice</button>
+        <button type="button" role="tab" data-v="keys">Keys</button>
+        <span class="seg__pill" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="p-body" id="body">
+      <div class="pane" data-pane="text">
+      <section class="card">
+        <div class="field">
+          <span class="field__l">Show messages in</span>
+          <div class="combo" data-key="readLang"></div>
+        </div>
+        <div class="field">
+          <span class="field__l">I write in</span>
+          <div class="combo" data-key="writeLang"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__h">
+          <b>Auto-translate</b>
+          <small id="autoNote" hidden></small>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Auto-translate" data-key="auto">
+          <button type="button" role="radio" data-v="off">Off</button>
+          <button type="button" role="radio" data-v="channels">Picked channels</button>
+          <button type="button" role="radio" data-v="all">Everywhere</button>
+          <span class="seg__pill" aria-hidden="true"></span>
+        </div>
+        <div class="field field--gap">
+          <span class="field__l">Translation shows</span>
+          <div class="seg seg--sm" role="radiogroup" aria-label="Where the translation shows" data-key="display">
+          <button type="button" role="radio" data-v="below">Below</button>
+          <button type="button" role="radio" data-v="replace">Instead</button>
+          <span class="seg__pill" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__h"><b>Engine</b></div>
+        <div class="engines" role="radiogroup" aria-label="Translation engine">
+          <label class="eng"><input type="radio" name="engine" value="auto"><b>Auto</b></label>
+          <label class="eng"><input type="radio" name="engine" value="device"><b>On-device</b></label>
+          <label class="eng"><input type="radio" name="engine" value="google"><b>Google</b></label>
+          <label class="eng"><input type="radio" name="engine" value="deepl"><b>DeepL</b></label>
+        </div>
+        <p class="eng-note" id="engNote"></p>
+      </section>
+
+      <section class="card card--list">
+        <label class="row"><span><b>Translate button when you hover a message</b></span><input class="sw" type="checkbox" data-key="hoverButton"></label>
+        <label class="row"><span><b>Language button in the message box</b><small class="kbd"><kbd>Alt</kbd><kbd>T</kbd> translates your draft without opening it</small></span><input class="sw" type="checkbox" data-key="composer"></label>
+      </section>
+      </div>
+
+      <div class="pane" data-pane="media" hidden>
+      <section class="card card--list">
+        <label class="row"><span><b>Read text in images</b><small>Point at an image and click Read text</small></span><input class="sw" type="checkbox" data-key="mediaImages"></label>
+        <label class="row"><span><b>Transcribe voice messages</b><small>Click Transcribe under a voice message</small></span><input class="sw" type="checkbox" data-key="mediaVoice"></label>
+      </section>
+
+      <section class="card">
+        <div class="card__h"><b>Images are read by</b></div>
+        <div class="seg" role="radiogroup" aria-label="Images are read by" data-key="imageBy">
+          <button type="button" role="radio" data-v="auto">Auto</button>
+          <button type="button" role="radio" data-v="local">This computer</button>
+          <button type="button" role="radio" data-v="gemini">Gemini</button>
+          <span class="seg__pill" aria-hidden="true"></span>
+        </div>
+        <div class="card__h card__h--gap"><b>Voice is turned into text by</b></div>
+        <div class="seg" role="radiogroup" aria-label="Voice is turned into text by" data-key="voiceBy">
+          <button type="button" role="radio" data-v="auto">Auto</button>
+          <button type="button" role="radio" data-v="local">This computer</button>
+          <button type="button" role="radio" data-v="groq">Groq</button>
+          <button type="button" role="radio" data-v="gemini">Gemini</button>
+          <span class="seg__pill" aria-hidden="true"></span>
+        </div>
+        <p class="eng-note" id="mediaNote"></p>
+      </section>
+
+      <section class="card">
+        <div class="card__h"><b>On this computer</b><small>Free and private. Downloads once, then works without internet.</small></div>
+        <div class="field">
+          <span class="field__l">Speech model</span>
+          <div class="seg seg--sm" role="radiogroup" aria-label="Speech model" data-key="speechModel">
+            <button type="button" role="radio" data-v="tiny">Fast</button>
+            <button type="button" role="radio" data-v="base">Better</button>
+            <span class="seg__pill" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="hint">Fast is about 40 MB, Better about 80 MB. Reading images gets 2 to 10 MB of data per language.</p>
+      </section>
+      </div>
+
+      <div class="pane" data-pane="keys" hidden>
+      <p class="keys-intro">Everything works without keys. A free key makes images or voice better and faster. Keys stay in this browser and only go to their own service.</p>
+
+      <section class="card kc" data-k="groqKey">
+        <div class="kc-h"><b>Groq</b><span class="kc-st"></span></div>
+        <p class="kc-d">Best for voice messages: fast and very accurate. Free, about 2,000 a day.</p>
+        <div class="key"><input type="password" placeholder="Paste your Groq key" autocomplete="off" spellcheck="false"><button class="btn" type="button">Save</button></div>
+        <details class="how"><summary>How to get it</summary><ol><li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2H2.5v7.5H10V7M7 2h3v3M10 2 5.5 6.5"/></svg></a> and sign up. Google sign-in works.</li><li>Click <b>Create API Key</b> and give it any name.</li><li>Copy the key, paste it above and click Save.</li></ol></details>
+      </section>
+
+      <section class="card kc" data-k="geminiKey">
+        <div class="kc-h"><b>Gemini</b><span class="kc-st"></span></div>
+        <p class="kc-d">Best for text in images, and does voice too. Free, no card needed.</p>
+        <div class="key"><input type="password" placeholder="Paste your Gemini key" autocomplete="off" spellcheck="false"><button class="btn" type="button">Save</button></div>
+        <details class="how"><summary>How to get it</summary><ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2H2.5v7.5H10V7M7 2h3v3M10 2 5.5 6.5"/></svg></a> and sign in with Google.</li><li>Click <b>Create API key</b>.</li><li>Copy the key, paste it above and click Save.</li></ol><p class="how-note">On the free plan Google may use what you send to improve its products.</p></details>
+      </section>
+
+      <section class="card kc" data-k="deeplKey">
+        <div class="kc-h"><b>DeepL</b><span class="kc-st"></span></div>
+        <p class="kc-d">The most natural wording for translating text. Free plan: 500,000 characters a month.</p>
+        <div class="key"><input type="password" placeholder="Paste your DeepL key" autocomplete="off" spellcheck="false"><button class="btn" type="button">Save</button></div>
+        <details class="how"><summary>How to get it</summary><ol><li>Open <a href="https://www.deepl.com/pro-api" target="_blank" rel="noopener">deepl.com/pro-api<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2H2.5v7.5H10V7M7 2h3v3M10 2 5.5 6.5"/></svg></a> and pick the free API plan.</li><li>Sign up. DeepL asks for a card to check you are a person, the free plan costs nothing.</li><li>In your account open <b>API Keys</b>, copy the key, paste it above and click Save.</li><li>Then pick DeepL as the engine in the Text tab.</li></ol></details>
+      </section>
+      </div>
+    </div>
+
+    <footer class="p-foot">
+      <div class="p-rate" id="rateAsk" hidden><span>Glad it helps. A rating in the store helps other people find it.</span><span class="p-rate__b"><button class="btn btn--sm" type="button" data-rate>Rate it</button><button class="p-later" type="button" id="rateLater">Not now</button></span></div>
+      <span>Free from Nocturne</span>
+      <span class="p-foot__r"><a class="p-link p-link--quiet" href="#" data-rate>Rate it</a><a class="p-link" href="https://nocturne.tools" target="_blank" rel="noopener">nocturne.tools</a></span>
+    </footer>
+  </main>
+  <script src="../src/langs.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
